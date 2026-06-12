@@ -1,5 +1,5 @@
 backend: "openai"
-openai_base_url: "https://integrate.api.nvidia.com/v1"
+openai_base_url: ""
 openai_api_key: ""
 openai_model: ""
 openai_embedding_model: ""
