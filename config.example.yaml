@@ -1,5 +1,7 @@
 backend: "openai"
 openai_base_url: ""
+# Leave empty. Put real keys only in your local config.yaml (git-ignored)
+# or in the OPENAI_API_KEY / NVIDIA_API_KEY environment variable.
 openai_api_key: ""
 openai_model: ""
 openai_embedding_model: ""

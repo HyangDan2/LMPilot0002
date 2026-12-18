@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -79,6 +80,8 @@ def load_config(path: str) -> AppConfig:
         base_url = saved_connection.base_url
     if saved_connection.api_key:
         api_key = saved_connection.api_key
+    if not api_key:
+        api_key = api_key_from_env()
     if saved_connection.model:
         model = saved_connection.model
     if saved_connection.embedding_model:
@@ -122,6 +125,18 @@ def load_config(path: str) -> AppConfig:
         rag_min_score=float(raw.get("rag_min_score", 0.2)),
         memory_context_char_limit=int(raw.get("memory_context_char_limit", 4000)),
     )
+
+
+API_KEY_ENV_VARS = ("OPENAI_API_KEY", "NVIDIA_API_KEY")
+
+
+def api_key_from_env() -> str:
+    """Return the first API key found in the environment, or an empty string."""
+    for name in API_KEY_ENV_VARS:
+        value = os.environ.get(name, "").strip()
+        if value:
+            return value
+    return ""
 
 
 def load_connection_settings(path: str) -> OpenAIConnectionSettings:

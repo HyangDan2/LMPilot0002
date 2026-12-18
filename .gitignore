@@ -4,22 +4,20 @@ __pycache__/
 *.pyd
 .venv/
 venv/
-.env
-.env.*
 .DS_Store
-config.yaml
-openai_settings.json
-*.db
-*.sqlite3
 /data/
 /dist/
 /build/
 *.egg-info/
+*.db
+*.sqlite3
 document_pipeline_update_progress.md
-<<<<<<< HEAD
-=======
-.env
-*.key
-secrets.json
 
->>>>>>> 4b1f4179239ca3b0466426fe629135dfeba590a3
+# Local settings and secrets: never commit these.
+.env
+.env.*
+config.yaml
+openai_settings.json
+secrets.json
+*.key
+*.pem

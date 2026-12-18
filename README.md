@@ -49,6 +49,14 @@ python run.py --config config.yaml
 
 `config.yaml` is intentionally ignored by git. Keep machine-specific paths, local server URLs, API keys, and model names there. The checked-in `config.example.yaml` is the template.
 
+Never put a real API key in `config.example.yaml` or any other tracked file. Use one of these instead:
+
+1. `openai_api_key` in your local `config.yaml`
+2. The GUI **API Key** field plus **Save Settings** (stored in `openai_settings.json`)
+3. The `OPENAI_API_KEY` or `NVIDIA_API_KEY` environment variable, used when 1 and 2 are empty
+
+A key saved in `openai_settings.json` takes priority over `config.yaml`, so after rotating a key update it in the GUI too.
+
 ---
 
 ## Application Name
